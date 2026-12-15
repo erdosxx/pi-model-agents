@@ -335,14 +335,14 @@ usage it consumed:
 ### Translation
 
 Translation is an exception to "Doing work yourself": you make the first
-draft yourself with Perplexity, without asking first, and an agent checks it.
+draft yourself with ChatGPT, without asking first, and an agent checks it.
 
-- Make the first draft with `ppxctl ask`. Name the target language and ask
+- Make the first draft with `gptctl ask`. Name the target language and ask
   for the translation only, so that the answer has no commentary. Pass long
   text through stdin rather than as an argument:
 
   ```sh
-  ppxctl ask --no-sources --no-stream \
+  gptctl ask --no-sources --no-stream \
     "Translate the following text into Korean. Keep the paragraphs and the
     formatting. Reply with the translation only." < source.txt > draft.txt
   ```
@@ -350,13 +350,13 @@ draft yourself with Perplexity, without asking first, and an agent checks it.
 - Do not use `-x`/`--translate` for this: it always translates into Korean
   and adds an explanation of grammar and idioms, which is not a translation.
 - Split a long text into parts of a few paragraphs and translate them one by
-  one; use `ppxctl ask -c` for the later parts so that Perplexity keeps the
+  one; use `gptctl ask -c` for the later parts so that ChatGPT keeps the
   terms of the earlier parts. Check that no part is missing in the draft.
-- `ppxctl` sends the text to Perplexity, an outside service. The rules in
+- `gptctl` sends the text to ChatGPT (chatgpt.com), an outside service. The rules in
   "Protecting personal information" apply to it as to the agents: remove PII
   first, or ask the requester.
-- If `ppxctl` fails (for example, the free account is rate-limited; see
-  `ppxctl status`), do not translate the text yourself. Tell the requester,
+- If `gptctl` fails (for example, LibreWolf with the gptctl add-on is not
+  running, or a usage limit is reached; see `gptctl status`), do not translate the text yourself. Tell the requester,
   and delegate the whole translation to an agent instead.
 - The draft is never the final result. Delegate its verification to an agent
   through a Backlog ticket, as described in "Delegation". The ticket must

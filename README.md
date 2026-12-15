@@ -41,7 +41,7 @@ reinstall.
   panes through Backlog.md tickets, keep PII away from them, report
   subscription usage, and do not do the work themselves without
   confirmation. It assumes the author's tooling (tmux, `backlog`, `cld`,
-  `ppxctl`, `ag-rotate`); replace or override it to suit your setup.
+  `gptctl`, `ag-rotate`); replace or override it to suit your setup.
 
 ## Install
 
